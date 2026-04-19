@@ -1,0 +1,100 @@
+body {
+  margin: 0;
+  background: #111;
+  overflow: hidden;
+}
+
+/* FULL SCREEN WRAPPER */
+.landing-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* BACKGROUND IMAGE (NO CROP) */
+.bg-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+}
+
+/* 🔥 BIG PORTFOLIO BUTTON */
+.portfolio-btn {
+  position: absolute;
+
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: clamp(650px, 65vw, 1000px);
+
+  cursor: pointer;
+
+  z-index: 10;
+
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+/* HOVER */
+.portfolio-btn:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  filter: brightness(1.15);
+}
+
+/* CLICK FEEDBACK */
+.portfolio-btn:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+/* ============================= */
+/* 🔥 CLICK INDICATOR FINAL */
+/* ============================= */
+
+.click-indicator {
+  position: absolute;
+
+  top: 90%; /* 👈 moved higher */
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: #f7921e; /* 👈 BLACK TEXT */
+
+  text-align: center;
+
+  opacity: 0.85;
+
+  z-index: 20;
+
+  animation: fadeHint 1.5s infinite alternate;
+}
+
+/* subtle light glow for contrast on dark/light bg */
+.click-indicator::after {
+  content: "↑Click to continue↑";
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  color: rgba(255,255,255,0.4);
+  filter: blur(6px);
+  z-index: -1;
+}
+
+/* animation stays the same */
+@keyframes fadeHint {
+  from {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) translateY(0px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(6px);
+  }
+}
